@@ -3,6 +3,7 @@ import { createGzip } from 'node:zlib';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const compress = async () => {
@@ -15,6 +16,7 @@ const compress = async () => {
 
     try {
         await pipeline(read, gzip, write);
+        console.log('compress successfuly');
     } catch (error) {
         console.error('An error occurred:', error);
     }
